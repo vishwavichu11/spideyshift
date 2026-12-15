@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Shift | SpideyShift</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl">
+        <div class="flex items-center justify-between mb-6">
+            <h1 class="text-xl font-bold text-white flex items-center gap-2">
+                <span class="w-2 h-5 bg-red-600 rounded-sm inline-block"></span>
+                Edit Shift #{{ shift.id }}
+            </h1>
+            <a href="{% url 'dashboard' %}" class="text-xs text-blue-400 hover:underline">← Back to Dashboard</a>
+        </div>
+
+        {% if messages %}
+            <div class="mb-4 space-y-2">
+                {% for message in messages %}
+                    <div class="px-4 py-2 rounded-lg text-sm bg-red-950/70 border border-red-600 text-red-200">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {% csrf_token %}
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Platform *</label>
+                <select name="platform" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                    {% for p in platforms %}
+                        <option value="{{ p }}" {% if p == shift.platform %}selected{% endif %}>{{ p }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Delivery Zone *</label>
+                <input type="text" name="zone" value="{{ shift.zone }}" required
+                       class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Orders Count *</label>
+                <input type="number" name="orders_count" min="0" value="{{ shift.orders_count }}" required
+                       class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Shift Date</label>
+                <input type="date" name="shift_date" value="{{ shift.shift_date|date:'Y-m-d' }}"
+                       class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Base Pay (₹) *</label>
+                <input type="number" step="0.01" min="0" name="base_pay" value="{{ shift.base_pay }}" required
+                       class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Customer Tips (₹)</label>
+                <input type="number" step="0.01" min="0" name="tips" value="{{ shift.tips }}"
+                       class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">EV Scooter Rent (₹)</label>
+                <input type="number" step="0.01" min="0" name="ev_rent" value="{{ shift.ev_rent }}"
+                       class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Battery Swap Cost (₹)</label>
+                <input type="number" step="0.01" min="0" name="battery_swap" value="{{ shift.battery_swap }}"
+                       class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+            </div>
+
+            <div class="sm:col-span-2 pt-2">
+                <button type="submit"
+                        class="w-full bg-gradient-to-r from-red-600 to-blue-700 hover:from-red-500 hover:to-blue-600 text-white font-bold py-2.5 px-4 rounded-lg shadow-md transition">
+                    Save Changes & Recalculate
+                </button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
